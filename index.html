@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SAHAY — Tumhara Apna AI Assistant. Three powerful modes: Kitkat for friendly therapy vibes, SAHAY for professional JARVIS-style assistance, and Canvas for voice-driven 2D/3D creation.">
+  <meta name="keywords" content="SAHAY, AI Assistant, Kitkat, Canvas, voice assistant, Hinglish AI, JARVIS">
+  <meta name="author" content="SAHAY AI">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta property="og:title" content="SAHAY — AI Assistant">
+  <meta property="og:description" content="Tumhara Apna AI Assistant — Kitkat, SAHAY, and Canvas modes powered by voice.">
+  <meta property="og:type" content="website">
+  <title>SAHAY — AI Assistant</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- LANDING PAGE                                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="landing-page" class="page active">
+    <div id="particles-bg"></div>
+    <div class="landing-content">
+      <div class="logo-container">
+        <h1 class="logo-text">SAHAY</h1>
+        <p class="tagline">Tumhara Apna AI Assistant</p>
+      </div>
+      <div class="mode-cards">
+        <div class="mode-card kitkat-card" data-mode="kitkat">
+          <div class="card-icon">🩷</div>
+          <h2>Kitkat</h2>
+          <p>Teri apni dost, therapist vibes</p>
+          <div class="card-glow"></div>
+        </div>
+        <div class="mode-card sahay-card" data-mode="sahay">
+          <div class="card-icon">⚡</div>
+          <h2>SAHAY</h2>
+          <p>Professional assistant, JARVIS style</p>
+          <div class="card-glow"></div>
+        </div>
+        <div class="mode-card canvas-card" data-mode="canvas">
+          <div class="card-icon">🎨</div>
+          <h2>Canvas</h2>
+          <p>Bol aur bana — 2D ya 3D</p>
+          <div class="card-glow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- KITKAT MODE                                 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="kitkat-mode" class="page mode-page">
+    <button class="back-btn" data-action="back">← Back</button>
+    <div class="mode-header">
+      <h2 class="mode-title">Kitkat</h2>
+      <p class="mode-subtitle">Teri apni dost hai yahan 🩷</p>
+    </div>
+    <div id="kitkat-chat" class="chat-container"></div>
+    <div class="voice-area">
+      <div id="kitkat-orb" class="voice-orb kitkat-orb">
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+        <div class="orb-core">🎙️</div>
+      </div>
+      <p id="kitkat-status" class="voice-status">Tap karke baat shuru karo</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SAHAY MODE                                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="sahay-mode" class="page mode-page">
+    <button class="back-btn" data-action="back">← Back</button>
+    <div class="mode-header">
+      <h2 class="mode-title">SAHAY</h2>
+      <p class="mode-subtitle">At your service, boss ⚡</p>
+    </div>
+    <div id="sahay-hud" class="hud-container">
+      <canvas id="hud-canvas"></canvas>
+    </div>
+    <div id="sahay-chat" class="chat-container"></div>
+    <div class="voice-area">
+      <div id="sahay-orb" class="voice-orb sahay-orb">
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+        <div class="orb-core">🎙️</div>
+      </div>
+      <p id="sahay-status" class="voice-status">Command dein, SAHAY ready hai</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CANVAS MODE                                 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="canvas-mode" class="page mode-page">
+    <button class="back-btn" data-action="back">← Back</button>
+    <div class="canvas-toolbar">
+      <h2 class="mode-title">Canvas</h2>
+      <div class="canvas-controls">
+        <button id="btn-2d" class="canvas-btn active">2D</button>
+        <button id="btn-3d" class="canvas-btn">3D</button>
+        <button id="btn-clear" class="canvas-btn danger">Clear</button>
+        <button id="btn-undo" class="canvas-btn">Undo</button>
+      </div>
+    </div>
+    <div id="canvas-workspace" class="canvas-workspace">
+      <canvas id="draw-canvas"></canvas>
+      <div id="three-container"></div>
+    </div>
+    <div class="voice-area canvas-voice-area">
+      <div id="canvas-orb" class="voice-orb canvas-orb">
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+        <div class="orb-core">🎙️</div>
+      </div>
+      <p id="canvas-status" class="voice-status">Bolo kya banana hai...</p>
+      <div id="canvas-transcript" class="transcript-bar"></div>
+    </div>
+  </div>
+  <!-- Settings Trigger -->
+  <button id="settings-trigger" class="settings-trigger" title="Settings">⚙️</button>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2>Settings ⚙️</h2>
+      <p class="settings-desc">Apne SAHAY ko sach mein intelligent banane ke liye apni Gemini API Key enter karein. API key aapke browser mein locally store rahegi.</p>
+      <div class="form-group">
+        <label for="gemini-api-key">Gemini API Key</label>
+        <input type="password" id="gemini-api-key" placeholder="AIzaSy...">
+      </div>
+      <div class="modal-actions">
+        <button id="btn-save-settings" class="modal-btn primary">Save</button>
+        <button id="btn-clear-settings" class="modal-btn danger">Clear Key</button>
+      </div>
+      <p class="api-help-text">Free API key yahan se lein: <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- JS Modules                                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <script src="js/voice.js"></script>
+  <script src="js/kitkat.js"></script>
+  <script src="js/sahay.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
